@@ -1,11 +1,9 @@
 # Security policy
 
 This repo ships a Claude Code plugin manifest that points at the alfred_
-MCP server (`https://get-alfred.ai/api/mcp`). It is listed on Anthropic's
-`claude-community` catalog, which pins installs to this repo's `main` by
-commit SHA and re-pins on every push — see CONTRIBUTING.md. Anthropic
-does not security-audit listed MCP servers; that responsibility sits with
-this repo's owners.
+MCP server (`https://get-alfred.ai/api/mcp`). Check the publisher and endpoint before
+connecting a client. The repository owners are responsible for reviewing
+changes to this configuration.
 
 ## Reporting a vulnerability
 
@@ -32,4 +30,4 @@ https://get-alfred.ai/security, not here.
 
 Every change to `main` requires review from someone who isn't the
 author (CODEOWNERS). A confirmed report gets a fix PR through the same
-review, then a new tagged commit for the catalog to re-pin to.
+review.
