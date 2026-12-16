@@ -2,10 +2,7 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const path = require("node:path");
 
-// CONTRIBUTING.md: ".mcp.json must keep type: http and url:
-// https://get-alfred.ai/api/mcp" — this repo is pinned by commit SHA on
-// Anthropic's catalog and re-pins on every push to main, so a drift here
-// silently changes where every installed client connects.
+// Pin the approved transport and destination for every installed client.
 const mcpConfig = require(path.join("..", ".mcp.json"));
 
 test(".mcp.json declares the alfred server", () => {

@@ -38,14 +38,14 @@ three: the user opens the link. Do not try to distinguish them.
 
 A write may return `requires_confirmation: true` with a preview. Nothing has
 happened yet. Show the preview and, once the user agrees, call again with the
-identical arguments plus `confirmed: true`. Covered in SKILL.md rule 2.
+identical arguments plus `confirmed: true` and the returned `preview_id` when provided. Covered in SKILL.md rule 2.
 
 Several codes are the same idea wearing an error shape. **Ask the user, then
 re-call** — never report these as a failure:
 
 | Code | What it wants |
 | --- | --- |
-| `SCALE_CONFIRMATION_REQUIRED` | The sweep is large or destructive. State the exact count and scope, get an explicit yes to that magnitude, re-call with `scale_acknowledged: true`. |
+| `SCALE_CONFIRMATION_REQUIRED` | For bulk mail, a filter is count-only. Review exact message IDs and use `message_refs` in batches of up to 50. |
 | `CONFLICT_REQUIRES_OVERRIDE` | The action overlaps a rule the user set to protect something. Surface the conflict, and only on an explicit yes re-call with the acknowledgement flag the message names. |
 | `CONFLICT_DRIFT` | The user's rules changed between the preview and the confirm. Re-run the preview and walk them through it again. |
 | `NEEDS_USER_INPUT` | A required detail is genuinely missing. Ask for it. |
@@ -74,7 +74,7 @@ re-call** — never report these as a failure:
 | --- | --- | --- |
 | `ACCOUNT_NOT_FOUND` | A named `from_account` address matched none of their connected accounts. **This does not mean they have no mailbox** — that arrives as `setup_required`. | Call `list_accounts`, use an address from it, or drop `from_account` and let alfred_ choose. |
 | `FORBIDDEN_TOOL`, `METHOD_NOT_ALLOWED` | Not available on this surface. | Do not retry, and do not reach for a near-miss tool hoping it slips through. |
-| `VERB_NOT_ALLOWED` | The action itself is refused here. | alfred_ cannot permanently delete from this surface. Suggest archive or move. |
+| `VERB_NOT_ALLOWED` | The action itself is refused here. | For permanent email deletion, offer archive or move. For other actions, relay the specific restriction. |
 | `INVALID_INPUT`, `BAD_REQUEST`, `INPUT_NOT_ALLOWED` | Arguments failed validation, or carried a field this surface does not accept. The message names the field. | Fix the named field and retry once. Common causes: recipients as bare strings instead of `{ email }` objects, or a timestamp with no UTC offset. |
 | `ATTACHMENT_SOURCE_NOT_ALLOWED` | The attachment came from a source this surface will not send from. | Say which sources are allowed rather than retrying. |
 | `CAPABILITY_DENIED` | The connected account cannot do this at all (e.g. calendar write on a mail-only grant). | Not the same as a missing permission — do not send them to reconnect unless the message says so. |

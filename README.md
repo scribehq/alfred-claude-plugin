@@ -25,147 +25,48 @@ Microsoft 365&nbsp;&nbsp;·&nbsp;&nbsp;
 
 ---
 
-## Why it's different
+## Connect alfred_
 
-Most email integrations hand the model a search box. alfred\_ hands it your
-actual working context — **multiple mailboxes and calendars at once**, across
-providers, with the judgment layer that already runs alfred\_ behind it.
+**Claude and Claude Desktop** — Open the [alfred_ connector](https://claude.ai/directory/connectors/alfred), select **Connect**, and sign in at [get-alfred.ai](https://get-alfred.ai). Choose which permissions to grant.
 
-> *"What did the client say about pricing, and am I free to meet them Thursday?"*
-> — one question, two providers, no tab-switching.
-
-|  | |
-|---|---|
-| **Ask across everything** | Gmail, Outlook and Microsoft 365 answered in one query — not one account at a time |
-| **Act, don't just read** | Draft replies, archive the noise, book the meeting, add the to-do |
-| **Safe by construction** | Anything that leaves the building previews first and waits for your yes |
-| **Nothing is destroyed** | Mail gets archived or moved. There is no delete on this surface |
-
----
-
-## Install
-
-<details open>
-<summary><b>Claude &nbsp;/&nbsp; Claude Desktop</b></summary>
-
-<br />
-
-Add **alfred\_** from the connector directory, then sign in when prompted.
-
-</details>
-
-<details>
-<summary><b>Claude Code</b></summary>
-
-<br />
-
-```bash
-/plugin install alfred@claude-community
-```
-
-Then run `/mcp`, choose **alfred** and pick **Authenticate**. Your browser opens
-get-alfred.ai — sign in, press Allow. Nothing to paste.
-
-Without the plugin:
+**Claude Code** — Add the hosted MCP server directly from your terminal.
 
 ```bash
 claude mcp add --transport http alfred https://get-alfred.ai/api/mcp
 ```
 
-</details>
+Open Claude Code in the same project, run `/mcp`, choose **alfred**, and select **Authenticate** if prompted. This connects the hosted tools without installing a plugin bundle.
 
-> [!IMPORTANT]
-> **Connect a mailbox first.** Signing in creates your alfred\_ account — it
-> does not connect your email. Until you do, tools return a short message
-> saying so, with a one-tap link to fix it — Claude will hand you the link.
-> Open it, connect Gmail or Outlook, then ask again.
+If you followed an earlier marketplace command, check the plugin source in `/plugin`. A similarly named community plugin belongs to a different publisher. Disable it if you installed it by mistake.
 
----
+Ask **“Which accounts can you see through alfred_?”** If the account you need is missing, ask Claude for an alfred_ setup link and connect the mailbox. See [current plans](https://get-alfred.ai/pricing) for subscription details.
 
-## What it can do
+## Try it
 
-<details open>
-<summary><b>Read</b> — find it, open it, understand it</summary>
+- “What needs a reply across my inboxes today? Check Sent first.”
+- “Find the signed lease in my work or personal email and summarize the renewal terms.”
+- “When can I meet Jordan on Thursday? Check my calendars and draft a reply from the address Jordan emailed.”
 
-<br />
+## Tools and permissions
 
-| Tool | Does |
+Available tools depend on the accounts and permissions you connect.
+
+| Ask Claude to | Tools |
 | --- | --- |
-| `search_work` | Finds threads across every connected account in one query |
-| `list_inbox` | Lists a folder — filter by sender, date, unread, attachments |
-| `get_thread` | Opens one thread in full, with participants and attachments |
-| `get_email_body` | Opens one message, without pulling the whole thread |
-| `read_attachment` | Reads an attachment's contents — text, PDF, images, xlsx, docx |
-| `list_folders` | Your folders and labels, so a move names a real target |
-| `get_schedule` | Reads your calendar for a day or a range |
-| `search_events` | Finds an event by title, attendee, or location |
-| `list_calendars` | Every calendar across every connected account |
-| `find_free_time` | Finds open slots of a given length |
-| `check_free` | Checks whether one specific window is free |
-| `list_todos` · `search_todos` | Your tasks and reminders, listed or searched |
-| `lookup_contact` · `list_contacts` | Someone you correspond with, or all of them |
-| `list_email_rules` | Your automation rules |
-| `list_pending_drafts` · `get_pending_draft` | Drafts alfred\_ prepared for you |
-| `search_facts` | What you have told alfred\_ to remember |
-| `cloud_files` | Searches, browses and reads your connected cloud storage |
-| `list_accounts` | Which mailboxes and calendars are connected, and their health |
+| Search connected inboxes and open the original messages | `search_work`, `list_inbox`, `get_thread`, `get_email_body`, `list_folders` |
+| Find a contact, read an attachment or locate a cloud file | `lookup_contact`, `read_attachment`, `cloud_files` |
+| Check calendars and availability | `get_schedule`, `search_events`, `list_calendars`, `find_free_time` |
+| Find to-dos or check account connections | `list_todos`, `search_todos`, `list_accounts`, `get_status` |
+| Prepare a draft or send a message | `create_draft`, `update_draft`, `send_email`, `reply_to_email`, `forward_email` |
+| Organize email or update to-dos | `organize_email`, `bulk_organize_emails`, `create_todo`, `update_todo`, `bulk_update_todos` |
+| Schedule, reschedule or cancel an event | `create_event`, `update_event`, `delete_event` |
 
-</details>
+## What needs your approval
 
-<details>
-<summary><b>Write</b> — draft it, tidy it, schedule it</summary>
-
-<br />
-
-| Tool | Does |
-| --- | --- |
-| `create_draft` · `update_draft` | Saves an email to your Drafts folder, unsent |
-| `send_email` · `reply_to_email` · `forward_email` | Sends as you — **previews first, waits for your confirmation** |
-| `create_event` · `update_event` | Creates or changes events, including RSVPs |
-| `create_todo` · `update_todo` | Tasks and reminders |
-| `organize_email` · `bulk_organize_emails` | Archive, move, label, mark read/unread, star |
-| `create_email_rule` · `update_email_rule` | Automation rules |
-| `dismiss_pending_draft` | Dismisses a draft alfred\_ suggested |
-| `remember_fact` · `update_fact` | Remembers something you tell it, for later |
-| `get_account_setup_link` | Mints a one-tap link to connect, reconnect or widen access |
-
-</details>
-
----
-
-## Safety
-
-|  |  |
-| --- | --- |
-| **Nothing goes out without you** | Sending mail, inviting people to an event and other high-impact actions return a preview and do nothing until you confirm. Want it parked instead? Ask for a draft — `create_draft` never sends. |
-| **Nothing can be permanently deleted** | There is no delete here. Mail is archived or moved, never destroyed. Rules are disabled, not erased. |
-| **Your accounts only** | alfred\_ sees the mailboxes and calendars you connected. Nobody else's. |
-| **Revoke any time** | alfred\_ → Settings → Privacy & Security. |
-
-<details>
-<summary><b>Permissions, in plain words</b></summary>
-
-<br />
-
-At sign-in you approve a set of scopes.
-
-**Reads** — `work:read`, `email:read`, `calendar:read`, `tasks:read`,
-`contacts:read`, `memory:read`, `files:read`. Find and read your mail,
-calendar, tasks, saved notes and cloud files.
-
-**Writes** — `email:draft`, `email:organize`, `calendar:write`, `tasks:write`,
-`rules:write`, `memory:write`, `email:send`. Draft, tidy, schedule, remember,
-and — with your explicit confirmation — send.
-
-You approve these together at sign-in. A connection granted fewer of them can
-still see the tools it cannot use — asking for one returns a short message
-naming the missing permission, with a link to widen it. Nothing runs without
-the scope.
-
-Full detail: [Security](https://get-alfred.ai/security) ·
-[Privacy](https://get-alfred.ai/privacy)
-
-</details>
+- **Email** — Drafts stay unsent. New messages and replies require a preview and your confirmation. You can grant standing permission for specific actions such as forwarding to an approved recipient.
+- **Calendar** — You can delete a personal event or cancel a meeting you organize after reviewing and confirming the exact change. To decline someone else's invitation, ask to update your RSVP.
+- **Inbox** — You can archive or move messages. The connector does not permanently delete email.
+- **Access** — Ask what alfred_ can do without asking first. Review standing permissions under **Settings → Privacy & Security** in alfred_.
 
 ---
 

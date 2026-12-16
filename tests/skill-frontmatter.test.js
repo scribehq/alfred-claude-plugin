@@ -57,7 +57,7 @@ test("README documents both the read AND the write surface", () => {
   // read-only claim, just smaller.
   for (const tool of [
     "search_work", "get_thread", "get_schedule", "read_attachment", "list_inbox",
-    "get_email_body", "list_folders", "search_events", "search_todos", "list_contacts",
+    "get_email_body", "list_folders", "search_events", "search_todos", "lookup_contact",
   ]) {
     assert.match(README, new RegExp("`" + tool + "`"), `README missing read tool ${tool}`);
   }
@@ -66,9 +66,19 @@ test("README documents both the read AND the write surface", () => {
   }
 });
 
-test("README states the confirmation gate and the no-delete guarantee", () => {
-  assert.match(README, /confirm/i, "README does not mention confirmation");
-  assert.match(README, /delet/i, "README does not address deletion");
+test("docs distinguish event cancellation from email deletion", () => {
+  for (const doc of [README, SKILL]) {
+    assert.match(doc, /confirm/i);
+    assert.match(doc, /`delete_event`/);
+    assert.doesNotMatch(doc, /nothing can be permanently deleted|there is no delete/i);
+  }
+  assert.match(README, /does not permanently delete email/i);
+});
+
+test("Claude Code setup uses the configured server and avoids the unrelated marketplace entry", () => {
+  const { alfred } = require(path.join(root, ".mcp.json"));
+  assert.ok(README.includes("claude mcp add --transport " + alfred.type + " alfred " + alfred.url));
+  assert.doesNotMatch(README, /alfred@claude-community/i);
 });
 
 test("plugin.json license matches the repo LICENSE (MIT)", () => {
